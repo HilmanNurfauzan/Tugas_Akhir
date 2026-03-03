@@ -17,6 +17,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <script src="javascript/script.js" defer></script>
 </head>
 
 <body>
@@ -34,7 +35,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-1">
+                <ul class="navbar-nav ms-auto gap-1 align-items-center">
                     <li class="nav-item">
                         <a class="nav-link px-3" href="index.html">
                             <i class="bi bi-house-door-fill me-1"></i>Home
@@ -44,6 +45,19 @@
                         <a class="nav-link active px-3" aria-current="page" href="data-pasien.html">
                             <i class="bi bi-clipboard-data-fill me-1"></i>Data Pasien
                         </a>
+                    </li>
+                    <!-- Tombol Antrian Saya dengan Badge -->
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light btn-sm rounded-pill px-3 position-relative" type="button" data-bs-toggle="modal" data-bs-target="#modalAntrian">
+                            <i class="bi bi-clipboard2-pulse me-1"></i>Antrian Saya
+                            <span id="badgeAntrian" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    <!-- Tombol Dark Mode / Light Mode -->
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-outline-light btn-sm rounded-pill px-3" type="button" id="btnTheme" title="Ganti Tema">
+                            <i id="themeIcon" class="bi bi-moon-fill"></i>
+                        </button>
                     </li>
                 </ul>
             </div>
@@ -374,6 +388,30 @@
             </div>
         </div>
     </section>
+
+    <!-- ==== MODAL ANTRIAN SAYA ==== -->
+    <div class="modal fade" id="modalAntrian" tabindex="-1" aria-labelledby="modalAntrianLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="modalAntrianLabel">
+                        <i class="bi bi-clipboard2-pulse me-2"></i>Daftar Antrian Saya
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="listAntrian" class="list-group list-group-flush">
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-danger rounded-pill" id="btnKosongkan">
+                        <i class="bi bi-trash me-1"></i>Kosongkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ===================== FOOTER ===================== -->
     <footer class="footer-section">
