@@ -1,3 +1,11 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+    header('Location: login.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -5,17 +13,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Pasien - Klinik Mitra Sejahtera</title>
-
-    <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
     <script src="javascript/script.js" defer></script>
 </head>
@@ -25,7 +25,7 @@
     <!-- ===================== NAVBAR ===================== -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" id="mainNavbar">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
                 <i class="bi bi-hospital fs-4 me-2"></i>
                 <span>Klinik Mitra Sejahtera</span>
             </a>
@@ -37,12 +37,12 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto gap-1 align-items-center">
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="index.html">
+                        <a class="nav-link px-3" href="index.php">
                             <i class="bi bi-house-door-fill me-1"></i>Home
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active px-3" aria-current="page" href="data-pasien.html">
+                        <a class="nav-link active px-3" aria-current="page" href="data-pasien.php">
                             <i class="bi bi-clipboard-data-fill me-1"></i>Data Pasien
                         </a>
                     </li>
@@ -59,6 +59,15 @@
                             <i id="themeIcon" class="bi bi-moon-fill"></i>
                         </button>
                     </li>
+                    <!-- User Info & Logout -->
+                    <li class="nav-item ms-2 d-flex align-items-center">
+                        <span class="text-white-50 small me-2 d-none d-lg-inline">
+                            <i class="bi bi-person-circle me-1"></i><?php echo htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8'); ?>
+                        </span>
+                        <a href="controller/logout.php" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-box-arrow-right me-1"></i>Logout
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -71,7 +80,7 @@
                 <div class="col">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-2">
-                            <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                            <li class="breadcrumb-item"><a href="index.php" class="text-white-50">Home</a></li>
                             <li class="breadcrumb-item active text-white" aria-current="page">Data Pasien</li>
                         </ol>
                     </nav>
@@ -81,7 +90,7 @@
                     <p class="text-white-50 mb-0">Kelola dan pantau seluruh data pasien klinik</p>
                 </div>
                 <div class="col-auto d-none d-md-block">
-                    <a href="index.html#form-pasien" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold">
+                    <a href="index.php#form-pasien" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold">
                         <i class="bi bi-person-plus-fill me-2"></i>Tambah Pasien Baru
                     </a>
                 </div>
@@ -223,7 +232,7 @@
                                 <td>0812-3456-7890</td>
                                 <td class="text-muted small">24 Feb 2026</td>
                                 <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">
-                                    <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
+                                        <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">2</td>
@@ -242,7 +251,7 @@
                                 <td>0856-1234-5678</td>
                                 <td class="text-muted small">24 Feb 2026</td>
                                 <td><span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3 py-2">
-                                    <i class="bi bi-hourglass-split me-1"></i>Menunggu</span></td>
+                                        <i class="bi bi-hourglass-split me-1"></i>Menunggu</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">3</td>
@@ -261,7 +270,7 @@
                                 <td>0878-9012-3456</td>
                                 <td class="text-muted small">23 Feb 2026</td>
                                 <td><span class="badge bg-info bg-opacity-10 text-info rounded-pill px-3 py-2">
-                                    <i class="bi bi-activity me-1"></i>Dalam Pemeriksaan</span></td>
+                                        <i class="bi bi-activity me-1"></i>Dalam Pemeriksaan</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">4</td>
@@ -280,7 +289,7 @@
                                 <td>0813-5678-9012</td>
                                 <td class="text-muted small">23 Feb 2026</td>
                                 <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">
-                                    <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
+                                        <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">5</td>
@@ -299,7 +308,7 @@
                                 <td>0821-4567-8901</td>
                                 <td class="text-muted small">22 Feb 2026</td>
                                 <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">
-                                    <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
+                                        <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">6</td>
@@ -318,7 +327,7 @@
                                 <td>0857-6789-0123</td>
                                 <td class="text-muted small">22 Feb 2026</td>
                                 <td><span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3 py-2">
-                                    <i class="bi bi-hourglass-split me-1"></i>Menunggu</span></td>
+                                        <i class="bi bi-hourglass-split me-1"></i>Menunggu</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">7</td>
@@ -337,7 +346,7 @@
                                 <td>0838-9012-3456</td>
                                 <td class="text-muted small">21 Feb 2026</td>
                                 <td><span class="badge bg-info bg-opacity-10 text-info rounded-pill px-3 py-2">
-                                    <i class="bi bi-activity me-1"></i>Dalam Pemeriksaan</span></td>
+                                        <i class="bi bi-activity me-1"></i>Dalam Pemeriksaan</span></td>
                             </tr>
                             <tr>
                                 <td class="ps-4 fw-semibold">8</td>
@@ -356,7 +365,7 @@
                                 <td>0819-0123-4567</td>
                                 <td class="text-muted small">21 Feb 2026</td>
                                 <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">
-                                    <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
+                                        <i class="bi bi-check-circle-fill me-1"></i>Sudah Diperiksa</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -464,7 +473,6 @@
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle CDN (untuk navbar toggler) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

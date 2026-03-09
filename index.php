@@ -1,3 +1,7 @@
+<?php
+session_start();
+$is_logged_in = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
+?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -43,7 +47,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="data-pasien.html">
+                        <a class="nav-link px-3" href="data-pasien.php">
                             <i class="bi bi-clipboard-data-fill me-1"></i>Data Pasien
                         </a>
                     </li>
@@ -60,6 +64,23 @@
                             <i id="themeIcon" class="bi bi-moon-fill"></i>
                         </button>
                     </li>
+                    <!-- User Info & Logout / Login -->
+                    <?php if ($is_logged_in): ?>
+                        <li class="nav-item ms-2 d-flex align-items-center">
+                            <span class="text-white-50 small me-2 d-none d-lg-inline">
+                                <i class="bi bi-person-circle me-1"></i><?php echo htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8'); ?>
+                            </span>
+                            <a href="controller/logout.php" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </a>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item ms-2">
+                            <a href="login.php" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                            </a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
             </div>
         </div>
@@ -93,7 +114,7 @@
                 </div>
                 <div class="col-lg-6 order-1 order-lg-2 text-center">
                     <div class="hero-img-wrapper">
-                        <img src= "assets/Lobby.jpg"
+                        <img src="assets/Lobby.jpg"
                             alt="Klinik Mitra Sejahtera" class="img-fluid hero-img">
                     </div>
                 </div>
