@@ -1,0 +1,219 @@
+/* ===========================
+   HALAMAN DATA PRODUK / OBAT
+   Klinik Mitra Sejahtera
+=========================== */
+
+:root {
+    --product-primary: #0ea5e9;
+    --product-secondary: #0284c7;
+    --product-accent: #38bdf8;
+    --product-success: #10b981;
+    --product-warning: #f59e0b;
+    --product-danger: #ef4444;
+    --product-dark: #0f172a;
+    --product-card-bg: #ffffff;
+    --product-border: #e2e8f0;
+    --product-text: #1e293b;
+    --product-muted: #64748b;
+}
+
+[data-theme="dark"] {
+    --product-card-bg: #1e293b;
+    --product-border: #334155;
+    --product-text: #f1f5f9;
+    --product-muted: #94a3b8;
+}
+
+/* ---- Hero Banner ---- */
+.product-hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #0ea5e9 100%);
+    padding: 3rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+.product-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.product-hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+.product-hero-subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+}
+
+/* ---- Stats Cards ---- */
+.stat-card {
+    background: var(--product-card-bg);
+    border: 1px solid var(--product-border);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+.stat-icon.blue   { background: #dbeafe; color: #2563eb; }
+.stat-icon.teal   { background: #d1fae5; color: #059669; }
+.stat-icon.purple { background: #ede9fe; color: #7c3aed; }
+.stat-icon.red    { background: #fee2e2; color: #dc2626; }
+.stat-label { font-size: 0.75rem; color: var(--product-muted); font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+.stat-value { font-size: 1.75rem; font-weight: 800; color: var(--product-text); line-height: 1; }
+
+/* ---- Filter/Search Bar ---- */
+.filter-card {
+    background: var(--product-card-bg);
+    border: 1px solid var(--product-border);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.filter-card .form-control,
+.filter-card .form-select {
+    border-radius: 10px;
+    border-color: var(--product-border);
+    font-size: 0.875rem;
+    background-color: var(--product-card-bg);
+    color: var(--product-text);
+}
+.filter-card .form-control:focus,
+.filter-card .form-select:focus {
+    border-color: var(--product-primary);
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+
+/* ---- Table ---- */
+.table-card {
+    background: var(--product-card-bg);
+    border: 1px solid var(--product-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.table-card thead th {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+}
+.table-card tbody tr {
+    border-color: var(--product-border);
+    transition: background .15s;
+}
+.table-card tbody tr:hover {
+    background: rgba(14,165,233,0.04);
+}
+.table-card tbody td {
+    color: var(--product-text);
+    font-size: 0.875rem;
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+.table-card tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---- Badges ---- */
+.badge-category {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3em 0.65em;
+    border-radius: 6px;
+}
+.badge-brand {
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3em 0.65em;
+    border-radius: 6px;
+}
+.badge-stok-ok {
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3em 0.7em;
+    border-radius: 8px;
+}
+.badge-stok-minim {
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3em 0.7em;
+    border-radius: 8px;
+}
+
+/* ---- Product Name ---- */
+.product-name {
+    font-weight: 700;
+    color: var(--product-text);
+}
+.product-desc {
+    font-size: 0.78rem;
+    color: var(--product-muted);
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.product-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #bae6fd, #7dd3fc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0369a1;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+.harga-text {
+    font-weight: 700;
+    color: #059669;
+    white-space: nowrap;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--product-muted);
+}
+.empty-state i { font-size: 3.5rem; margin-bottom: 1rem; opacity: .4; }
+
+/* ---- Section container ---- */
+.product-section {
+    padding: 2rem 0 3rem;
+}

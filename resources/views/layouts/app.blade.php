@@ -27,7 +27,27 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto gap-1 align-items-center">
-                    @yield('nav-links')
+                    <!-- Navigasi Utama (selalu tampil) -->
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
+                           href="{{ route('home') }}">
+                            <i class="bi bi-house-door me-1"></i>Beranda
+                        </a>
+                    </li>
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('pasien.index') ? 'active' : '' }}"
+                               href="{{ route('pasien.index') }}">
+                                <i class="bi bi-people me-1"></i>Data Pasien
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('product.index') ? 'active' : '' }}"
+                               href="{{ route('product.index') }}">
+                                <i class="bi bi-capsule me-1"></i>Data Produk
+                            </a>
+                        </li>
+                    @endauth
 
                     <!-- Tombol Antrian Saya dengan Badge -->
                     <li class="nav-item">

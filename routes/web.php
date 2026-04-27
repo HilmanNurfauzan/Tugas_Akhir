@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,3 +24,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/data-pasien', [PasienController::class, 'index'])
     ->middleware('auth')
     ->name('pasien.index');
+
+// Halaman data produk/obat (wajib login)
+Route::get('/data-produk', [ProductController::class, 'index'])
+    ->middleware('auth')
+    ->name('product.index');
+
