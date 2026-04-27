@@ -1,19 +1,3 @@
-<?php
-session_start();
-
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
-    header('Location: index.php');
-    exit;
-}
-
-$error = '';
-if (isset($_SESSION['login_error'])) {
-    $error = $_SESSION['login_error'];
-    unset($_SESSION['login_error']);
-}
-
-$remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE['remember_user'], ENT_QUOTES, 'UTF-8') : '';
-?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -24,7 +8,7 @@ $remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE[
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body class="login-page">
@@ -45,24 +29,29 @@ $remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE[
                             </div>
 
                             <!-- Alert Error -->
-                            <?php if (!empty($error)): ?>
-                                <div class="alert alert-danger alert-dismissible fade show rounded-3 d-flex align-items-center" role="alert">
+                            @if ($errors->has('login'))
+                                <div class="alert alert-danger alert-dismissible fade show rounded-3 d-flex align-items-center"
+                                    role="alert">
                                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                                    <div><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    <div>{{ $errors->first('login') }}</div>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
                                 </div>
-                            <?php endif; ?>
+                            @endif
 
                             <!-- Form Login -->
-                            <form method="POST" action="controller/proses_login.php">
+                            <form method="POST" action="{{ route('login.post') }}">
+                                @csrf
+
                                 <!-- Username -->
                                 <div class="mb-3">
                                     <label for="username" class="form-label fw-semibold">
                                         <i class="bi bi-person-fill me-1 text-primary"></i>Username
                                     </label>
-                                    <input type="text" class="form-control form-control-lg" id="username" name="username"
+                                    <input type="text" class="form-control form-control-lg" id="username"
+                                        name="username"
                                         placeholder="Masukkan username"
-                                        value="<?php echo $remembered_user; ?>"
+                                        value="{{ old('username', $rememberedUser ?? '') }}"
                                         required autofocus>
                                 </div>
 
@@ -72,7 +61,8 @@ $remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE[
                                         <i class="bi bi-lock-fill me-1 text-primary"></i>Password
                                     </label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control form-control-lg" id="password" name="password"
+                                        <input type="password" class="form-control form-control-lg" id="password"
+                                            name="password"
                                             placeholder="Masukkan password" required>
                                         <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                             <i class="bi bi-eye-fill" id="toggleIcon"></i>
@@ -83,8 +73,7 @@ $remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE[
                                 <!-- Remember Me -->
                                 <div class="mb-4">
                                     <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="remember" name="remember"
-                                            <?php echo !empty($remembered_user) ? 'checked' : ''; ?>>
+                                        <input class="form-check-input" type="checkbox" id="remember" name="remember" {{ old('remember') || !empty($rememberedUser) ? 'checked' : '' }}>
                                         <label class="form-check-label small" for="remember">
                                             <i></i>Remember Me
                                         </label>
@@ -106,8 +95,8 @@ $remembered_user = isset($_COOKIE['remember_user']) ? htmlspecialchars($_COOKIE[
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('password');
-        const toggleIcon = document.getElementById('toggleIcon');
+        const passwordInput  = document.getElementById('password');
+        const toggleIcon     = document.getElementById('toggleIcon');
 
         if (togglePassword) {
             togglePassword.addEventListener('click', () => {
