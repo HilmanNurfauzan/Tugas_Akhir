@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'recaptcha' => [
+        'key' => env('RECAPTCHA_SITE_KEY', '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'),
+        'secret' => env('RECAPTCHA_SECRET_KEY', '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe'),
+    ],
+
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID', 'dummy-client-id'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET', 'dummy-client-secret'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', 'http://127.0.0.1:8000/auth/google/callback'),
+    ],
+
 ];

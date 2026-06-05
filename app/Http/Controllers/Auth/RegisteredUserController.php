@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Http;
 
 class RegisteredUserController extends Controller
 {
@@ -30,6 +31,17 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $recaptchaResponse = $request->input('g-recaptcha-response');
+        $verify = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptchaResponse,
+            'remoteip' => $request->ip(),
+        ]);
+
+        if (!$verify->json('success')) {
+            return back()->withErrors(['recaptcha' => 'Verifikasi reCAPTCHA wajib dicentang.'])->withInput();
+        }
+
         $request->validate([
             'username' => ['required', 'string', 'max:50', 'unique:'.User::class],
             'name' => ['required', 'string', 'max:255'],

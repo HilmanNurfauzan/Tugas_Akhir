@@ -58,6 +58,16 @@
                                     <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
                                 </button>
                             </div>
+
+                            <div class="text-center my-3">
+                                <span class="text-muted small">atau masuk menggunakan</span>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <a href="{{ route('auth.google') }}" class="btn btn-outline-danger rounded-pill py-2.5 fw-semibold shadow-sm">
+                                    <i class="bi bi-google me-1"></i> Masuk dengan Google
+                                </a>
+                            </div>
                             
                             <div class="text-center mt-4 border-top pt-3">
                                 <p class="text-muted small mb-0">Belum punya akun? 

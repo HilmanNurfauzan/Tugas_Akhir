@@ -76,10 +76,25 @@
                                 </div>
                             </div>
 
+                            <!-- reCAPTCHA Widget -->
+                            <div class="mb-4 d-flex justify-content-center">
+                                <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.key') }}"></div>
+                            </div>
+
                             <div class="d-grid mb-3">
                                 <button type="submit" class="btn btn-primary rounded-pill py-2.5 fw-semibold shadow-sm">
                                     <i class="bi bi-person-plus-fill me-1"></i> Daftar Akun
                                 </button>
+                            </div>
+
+                            <div class="text-center my-3">
+                                <span class="text-muted small">atau daftar menggunakan</span>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <a href="{{ route('auth.google') }}" class="btn btn-outline-danger rounded-pill py-2.5 fw-semibold shadow-sm">
+                                    <i class="bi bi-google me-1"></i> Daftar dengan Google
+                                </a>
                             </div>
                             
                             <div class="text-center mt-4 border-top pt-3">
@@ -95,3 +110,7 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+@endpush
