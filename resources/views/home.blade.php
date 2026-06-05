@@ -1,29 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.main')
 
 @section('title', 'Sistem Manajemen Klinik Mitra Sejahtera')
-
-@section('nav-links')
-    <li class="nav-item">
-        <a class="nav-link active px-3" aria-current="page" href="{{ route('home') }}#home">
-            <i class="bi bi-house-door-fill me-1"></i>Home
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link px-3" href="{{ route('home') }}#layanan">
-            <i class="bi bi-heart-pulse me-1"></i>Layanan
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link px-3" href="{{ route('home') }}#form-pasien">
-            <i class="bi bi-pencil-square me-1"></i>Form Pasien
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link px-3" href="{{ route('pasien.index') }}">
-            <i class="bi bi-clipboard-data-fill me-1"></i>Data Pasien
-        </a>
-    </li>
-@endsection
 
 @section('content')
 

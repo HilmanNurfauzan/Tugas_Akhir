@@ -15,7 +15,21 @@ class UsersSeeder extends Seeder
     {
         User::updateOrCreate(
             ['username' => 'admin'],
-            ['password' => Hash::make('admin123')]
+            [
+                'name' => 'Administrator Klinik',
+                'email' => 'admin@klinik.com',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
+            ]
+        );
+        User::updateOrCreate(
+            ['username' => 'user'],
+            [
+                'name' => 'Regular User',
+                'email' => 'user@klinik.com',
+                'password' => Hash::make('user123'),
+                'role' => 'user',
+            ]
         );
     }
 }

@@ -1,32 +1,36 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
-// Halaman beranda (publik)
+// Halaman Beranda (publik)
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Autentikasi
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+// Halaman Dashboard & Profile (wajib login)
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
-// Halaman data pasien (wajib login)
-Route::get('/data-pasien', [PasienController::class, 'index'])
-    ->middleware('auth')
-    ->name('pasien.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    
+    // Halaman Data Pasien (wajib login)
+    Route::get('/data-pasien', [PasienController::class, 'index'])->name('pasien.index');
+    
+    // Halaman Data Produk/Obat (wajib login)
+    Route::get('/data-produk', [ProductController::class, 'index'])->name('product.index');
+});
 
-// Halaman data produk/obat (wajib login)
-Route::get('/data-produk', [ProductController::class, 'index'])
-    ->middleware('auth')
-    ->name('product.index');
+// Aksi Pengelolaan Produk (wajib login & role admin)
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::post('/data-produk/store', [ProductController::class, 'store'])->name('product.store');
+    Route::post('/data-produk/{id}/update', [ProductController::class, 'update'])->name('product.update');
+    Route::post('/data-produk/{id}/destroy', [ProductController::class, 'destroy'])->name('product.destroy');
+});
 
+require __DIR__.'/auth.php';
